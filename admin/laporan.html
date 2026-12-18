@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="#082b57" name="theme-color" />
+    <title>Laporan Perizinan | SiKeMaSnt</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="../assets/css/app.css" rel="stylesheet" />
+  </head>
+  <body data-role="admin">
+    <aside class="app-sidebar">
+      <div class="sidebar-brand">
+        <a class="brand" href="dashboardadmin.html">
+          <span class="brand-mark"><img src="../img/logoreal.png" alt="" style="width: 38px; height: 38px;"></span>
+          <span>SiKeMaSnt</span>
+        </a>
+      </div>
+      <div class="sidebar-caption">PENGELOLAAN</div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link" href="dashboardadmin.html"
+          ><i class="fa-solid fa-gauge-high"></i><span>Dashboard</span></a
+        ><a class="sidebar-link" href="datasantri.html"
+          ><i class="fa-solid fa-users"></i><span>Data Santri</span></a
+        ><a class="sidebar-link" href="pengajuanadmin.html"
+          ><i class="fa-solid fa-clipboard-check"></i
+          ><span>Persetujuan Izin</span></a
+        ><a class="sidebar-link" href="monitoring.html"
+          ><i class="fa-solid fa-right-left"></i
+          ><span>Keberangkatan &amp; Kepulangan</span></a
+        ><a class="sidebar-link" href="riwayatadmin.html"
+          ><i class="fa-solid fa-clock-rotate-left"></i
+          ><span>Riwayat Perizinan</span></a
+        ><a class="sidebar-link active" href="laporan.html"
+          ><i class="fa-solid fa-chart-column"></i
+          ><span>Laporan Perizinan</span></a
+        ><a class="sidebar-link" href="profiladmin.html"
+          ><i class="fa-solid fa-user-gear"></i><span>Profil Saya</span></a
+        >
+      </nav>
+      <div class="sidebar-footer">
+        <div class="fw-semibold text-white">
+          Sistem Informasi Perizinan Santri
+        </div>
+        <div class="mt-1">Pondok Pesantren</div>
+      </div>
+    </aside>
+    <div class="mobile-overlay"></div>
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <button
+            aria-label="Buka navigasi"
+            class="icon-btn d-lg-none"
+            data-sidebar-toggle=""
+            type="button"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <div class="fw-bold text-dark">Laporan Perizinan</div>
+            <div class="header-label">Beranda / Laporan Perizinan</div>
+          </div>
+        </div>
+        <div class="dropdown">
+          <button
+            aria-expanded="false"
+            class="header-user btn p-0 border-0"
+            data-bs-toggle="dropdown"
+          >
+            <span class="user-avatar"
+              ><i class="fa-solid fa-user-gear"></i></span
+            ><span class="d-none d-sm-block text-start"
+              ><span
+                class="d-block fw-semibold"
+                data-session-name=""
+                style="font-size: 12px"
+                >Administrator</span
+              ><span class="d-block text-secondary" style="font-size: 11px"
+                >Administrator</span
+              ></span
+            ><i class="fa-solid fa-chevron-down text-secondary small ms-1"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+            <li>
+              <a class="dropdown-item" href="profiladmin.html"
+                ><i class="fa-regular fa-user me-2"></i>Profil Saya</a
+              >
+            </li>
+            <li><hr class="dropdown-divider" /></li>
+            <li>
+              <a
+                class="dropdown-item"
+                data-logout=""
+                href="../authentication/login.html"
+                ><i class="fa-solid fa-arrow-right-from-bracket me-2"></i
+                >Keluar</a
+              >
+            </li>
+          </ul>
+        </div>
+      </header>
+      <main class="app-content">
+        <div class="page-heading">
+          <div>
+            <h1>Laporan Perizinan</h1>
+            <p>Rekapitulasi pengajuan izin berdasarkan periode yang dipilih.</p>
+          </div>
+          <div class="page-actions d-flex gap-2">
+            <button
+              class="btn btn-outline-brand"
+              onclick="window.print()"
+              type="button"
+            >
+              <i class="fa-solid fa-print me-2"></i>Cetak</button
+            ><button class="btn btn-brand" id="exportReport" type="button">
+              <i class="fa-solid fa-file-csv me-2"></i>Ekspor CSV
+            </button>
+          </div>
+        </div>
+        <div class="surface-card mb-4">
+          <div class="card-header">
+            <h2 class="card-title">Filter Periode Laporan</h2>
+          </div>
+          <div class="card-body">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-4">
+                <label class="form-label" for="reportFrom"
+                  >Dari Tanggal Pengajuan</label
+                ><input class="form-control" id="reportFrom" type="date" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="reportTo">Sampai Tanggal</label
+                ><input class="form-control" id="reportTo" type="date" />
+              </div>
+              <div class="col-md-4 d-flex gap-2">
+                <button class="btn btn-brand" id="reportApply" type="button">
+                  Terapkan</button
+                ><button
+                  class="btn btn-outline-secondary"
+                  id="reportReset"
+                  type="button"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl">
+            <div class="stat-card">
+              <div class="stat-label">Total Pengajuan</div>
+              <div class="stat-value mt-2" id="reportTotal">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl">
+            <div class="stat-card">
+              <div class="stat-label">Disetujui</div>
+              <div class="stat-value mt-2" id="reportApproved">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl">
+            <div class="stat-card">
+              <div class="stat-label">Menunggu</div>
+              <div class="stat-value mt-2" id="reportPending">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl">
+            <div class="stat-card">
+              <div class="stat-label">Ditolak</div>
+              <div class="stat-value mt-2" id="reportRejected">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl">
+            <div class="stat-card">
+              <div class="stat-label">Persentase Disetujui</div>
+              <div class="stat-value mt-2" id="reportRate">0%</div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="surface-card h-100">
+              <div class="card-header">
+                <h2 class="card-title">Ringkasan Status</h2>
+              </div>
+              <div class="card-body">
+                <div class="small d-flex justify-content-between mb-2">
+                  <span>Disetujui</span
+                  ><strong id="approvedText">Disetujui</strong>
+                </div>
+                <div class="report-bar mb-3">
+                  <span id="approvedBar" style="width: 0"></span>
+                </div>
+                <div class="small d-flex justify-content-between mb-2">
+                  <span>Menunggu</span><strong>Menunggu</strong>
+                </div>
+                <div class="report-bar mb-3">
+                  <span
+                    id="pendingBar"
+                    style="width: 0; background: #ffc928"
+                  ></span>
+                </div>
+                <div class="small d-flex justify-content-between mb-2">
+                  <span>Ditolak</span><strong>Ditolak</strong>
+                </div>
+                <div class="report-bar">
+                  <span
+                    id="rejectedBar"
+                    style="width: 0; background: #b42318"
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-8">
+            <div class="surface-card">
+              <div class="card-header">
+                <h2 class="card-title">Rincian Data Perizinan</h2>
+              </div>
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Nomor</th>
+                      <th>Nama Santri</th>
+                      <th>NIS</th>
+                      <th>Jenis</th>
+                      <th>Tanggal</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-note mt-4">
+          Laporan dihitung dari pengajuan perizinan yang tersimpan pada browser
+          ini. Gunakan Ekspor CSV untuk mengunduh rekap.
+        </div>
+      </main>
+      <footer
+        class="page-footer d-flex flex-wrap justify-content-between gap-2 text-light py-4"
+        style="background-color: #082b57;">
+        <span>&copy;2026 SiKeMaSnt · Sistem Informasi Perizinan Santri</span>
+        <span>Antarmuka Pengelolaan Perizinan Santri</span>
+      </footer>
+    </div>
+    <div
+      aria-hidden="true"
+      class="modal fade"
+      id="requestDetailModal"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title">Detail Pengajuan Izin</h5>
+              <small class="text-secondary" id="modalRequestId">-</small>
+            </div>
+            <button
+              aria-label="Tutup"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div class="detail-grid">
+              <div class="detail-item">
+                <small>Nama Santri</small><strong id="modalStudent">-</strong>
+              </div>
+              <div class="detail-item">
+                <small>NIS</small><strong id="modalNis">-</strong>
+              </div>
+              <div class="detail-item">
+                <small>Jenis Izin</small><strong id="modalType">-</strong>
+              </div>
+              <div class="detail-item">
+                <small>Keperluan</small><strong id="modalPurpose">-</strong>
+              </div>
+              <div class="detail-item">
+                <small>Tujuan</small><strong id="modalDestination">-</strong>
+              </div>
+              <div class="detail-item">
+                <small>Tanggal Pengajuan</small
+                ><strong id="modalSubmitted">-</strong>
+              </div>
+              <div class="detail-item">
+                <small>Rencana Berangkat</small
+                ><strong id="modalDepart">-</strong>
+              </div>
+              <div class="detail-item">
+                <small>Rencana Kembali</small
+                ><strong id="modalReturn">-</strong>
+              </div>
+            </div>
+            <hr />
+            <div class="mb-3">
+              <small class="text-secondary d-block mb-1">Alasan</small>
+              <p class="mb-0" id="modalReason">-</p>
+            </div>
+            <div class="info-note">
+              <div class="fw-bold mb-1">
+                Status: <span id="modalStatusText">-</span>
+              </div>
+              <span id="modalNote">-</span>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">
+              Tutup
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div
+        aria-atomic="true"
+        aria-live="polite"
+        class="toast align-items-center text-bg-dark border-0"
+        id="appToast"
+        role="status"
+      >
+        <div class="d-flex">
+          <div class="toast-body">Selesai.</div>
+          <button
+            aria-label="Tutup"
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+            type="button"
+          ></button>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../assets/js/core.js"></script>
+    <script src="../assets/js/pages/laporan.js"></script>
+  </body>
+</html>

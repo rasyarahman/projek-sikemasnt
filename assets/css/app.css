@@ -1,0 +1,844 @@
+/* ==========================================================================
+   SiKeMaSnt - Stylesheet
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variables
+   -------------------------------------------------------------------------- */
+:root {
+  --navy: #082b57;
+  --blue: #0877c9;
+  --blue-light: #eaf4fc;
+  --yellow: #ffc928;
+
+  --text: #33495f;
+  --muted: #5f7184;
+  --border: #e3ebf3;
+  --surface: #fff;
+  --page: #f5f8fb;
+
+  --success: #16834b;
+  --success-bg: #e5f6ed;
+  --warning: #8a5a00;
+  --warning-bg: #fff4d6;
+  --danger: #b42318;
+  --danger-bg: #fdecec;
+
+  --shadow: 0 8px 24px rgba(8, 43, 87, 0.06);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Brand
+   -------------------------------------------------------------------------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 1.18rem;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: inline-block;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: transparent;
+  color: inherit;
+  font-size: 19px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Sidebar
+   -------------------------------------------------------------------------- */
+.app-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1040;
+  display: flex; /* baru: agar footer bisa didorong ke bawah */
+  flex-direction: column; /* baru */
+  width: 258px;
+  padding: 20px 14px;
+  background: var(--navy);
+  color: #dce9f8;
+  overflow-y: auto;
+  transition: transform 0.25s;
+}
+
+.sidebar-brand {
+  padding: 2px 12px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-brand .brand {
+  color: #fff;
+}
+
+.sidebar-brand .brand-mark {
+  background: transparent;
+}
+
+.sidebar-caption {
+  padding: 22px 12px 8px;
+  color: #8eabc9;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 22px; /* jarak minimum ke footer */
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  color: #dce9f8;
+  text-decoration: none;
+  border-radius: 9px;
+  font-weight: 550;
+  transition: 0.18s;
+}
+
+.sidebar-link i {
+  width: 18px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.sidebar-link.active {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar-footer {
+  margin-top: auto; /* diubah: sebelumnya 22px, sekarang didorong ke bawah */
+  padding: 16px 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #9cb3ce;
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   5. Layout (main, header, content, footer)
+   -------------------------------------------------------------------------- */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin-left: 258px;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  padding: 0 28px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.user-avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blue-light);
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.icon-btn {
+  padding: 7px 9px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.app-content {
+  flex: 1;
+  padding: 26px 28px 34px;
+}
+
+.page-footer {
+  padding: 15px 28px;
+  background: #fff;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.page-heading h1 {
+  margin: 0 0 5px;
+  color: var(--navy);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.page-heading p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   6. Cards
+   -------------------------------------------------------------------------- */
+.surface-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+
+.surface-card .card-header {
+  padding: 16px 19px;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  border-radius: 13px 13px 0 0;
+}
+
+.surface-card .card-body {
+  padding: 19px;
+}
+
+.card-title {
+  margin: 0;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.stat-card {
+  height: 100%;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 18px;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-value {
+  color: var(--navy);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.stat-foot {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Hero panel
+   -------------------------------------------------------------------------- */
+.hero-panel {
+  position: relative;
+  padding: 26px;
+  background: linear-gradient(120deg, var(--navy), var(--blue));
+  color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.hero-panel h2 {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.hero-panel p {
+  max-width: 610px;
+  color: #dceeff;
+}
+
+.hero-panel .hero-symbol {
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  color: rgba(255, 255, 255, 0.12);
+  font-size: 86px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Buttons
+   -------------------------------------------------------------------------- */
+.btn-brand {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  font-weight: 650;
+}
+
+.btn-brand:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.btn-yellow {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.btn-yellow:hover {
+  background: #f1b900;
+  border-color: #f1b900;
+  color: var(--navy);
+}
+
+.btn-outline-brand {
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  font-weight: 650;
+}
+
+.btn-outline-brand:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   9. Forms
+   -------------------------------------------------------------------------- */
+.form-label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.form-control,
+.form-select {
+  min-height: 41px;
+  border-color: var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 0.2rem rgba(8, 119, 201, 0.12);
+}
+
+textarea.form-control {
+  min-height: 88px;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  background: #f4f7fa;
+  color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   10. Tables
+   -------------------------------------------------------------------------- */
+.table {
+  margin: 0;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.table thead th {
+  padding: 12px;
+  background: #f5f8fb;
+  border-bottom: 1px solid var(--border);
+  color: #5f7184;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 13px 12px;
+  border-color: #edf1f5;
+}
+
+.table tbody tr:hover {
+  background: #fbfdff;
+}
+
+.table-responsive {
+  border-radius: 0 0 13px 13px;
+}
+
+/* --------------------------------------------------------------------------
+   11. Status badges
+   -------------------------------------------------------------------------- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.status-menunggu {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.status-disetujui,
+.status-aktif {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.status-ditolak {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.status-berangkat,
+.status-selesai {
+  background: #eaf4fc;
+  color: var(--blue);
+}
+
+.status-nonaktif {
+  background: #f0f2f4;
+  color: #5f7184;
+}
+
+/* --------------------------------------------------------------------------
+   12. Filter & search
+   -------------------------------------------------------------------------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+
+.filter-bar .search-wrap {
+  flex: 1;
+  min-width: 190px;
+}
+
+.search-wrap .input-group-text {
+  background: #fff;
+  border-color: var(--border);
+  color: var(--muted);
+}
+
+.search-wrap .form-control {
+  border-left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   13. Empty state & info note
+   -------------------------------------------------------------------------- */
+.empty-state {
+  padding: 38px 15px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state i {
+  display: block;
+  margin-bottom: 10px;
+  color: #a7bbcf;
+  font-size: 30px;
+}
+
+.info-note {
+  padding: 13px 15px;
+  background: var(--blue-light);
+  border: 1px solid #d5e9f8;
+  border-radius: 10px;
+  color: var(--blue);
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   14. Profile
+   -------------------------------------------------------------------------- */
+.profile-hero {
+  padding: 22px;
+  background: linear-gradient(120deg, var(--navy), var(--blue));
+  color: #fff;
+  border-radius: 14px;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.profile-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* --------------------------------------------------------------------------
+   15. Modal & detail
+   -------------------------------------------------------------------------- */
+.modal-content {
+  border: 0;
+  border-radius: 14px;
+  box-shadow: 0 18px 50px rgba(8, 43, 87, 0.18);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-title {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.detail-item small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.detail-item strong {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* --------------------------------------------------------------------------
+   16. Login
+   -------------------------------------------------------------------------- */
+.login-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 22px;
+  background: linear-gradient(135deg, #eaf4fc, #f8fbff);
+}
+
+.login-card {
+  width: min(100%, 440px);
+  padding: 30px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(8, 43, 87, 0.12);
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 850;
+}
+
+.login-brand .brand-mark {
+  flex-basis: 46px;
+  width: 46px;
+  height: 46px;
+}
+
+/* --------------------------------------------------------------------------
+   17. Landing page
+   -------------------------------------------------------------------------- */
+.landing-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+}
+
+.landing-hero {
+  padding: 70px 0 75px;
+  background: linear-gradient(120deg, #f4f9fe, #e6f2fc);
+  overflow: hidden;
+}
+
+.landing-hero h1 {
+  color: var(--navy);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 850;
+  line-height: 1.12;
+  letter-spacing: -1.4px;
+}
+
+.landing-hero h1 span {
+  color: var(--blue);
+}
+
+.landing-hero p {
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #dceeff;
+  color: var(--blue);
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.preview-panel {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 20px 55px rgba(8, 43, 87, 0.12);
+}
+
+.preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1f5;
+  font-size: 12px;
+}
+
+.preview-row:last-child {
+  border-bottom: 0;
+}
+
+.feature-card {
+  height: 100%;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 18px;
+}
+
+.landing-footer {
+  padding: 22px 0;
+  background: var(--navy);
+  color: #dce9f8;
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   18. Report bar
+   -------------------------------------------------------------------------- */
+.report-bar {
+  height: 9px;
+  background: #edf2f7;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.report-bar span {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+  border-radius: 20px;
+}
+
+/* --------------------------------------------------------------------------
+   19. Mobile overlay
+   -------------------------------------------------------------------------- */
+.mobile-overlay {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   20. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+  }
+
+  body.sidebar-open .app-sidebar {
+    transform: translateX(0);
+  }
+
+  body.sidebar-open .mobile-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1035;
+    background: rgba(5, 23, 45, 0.4);
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .app-header {
+    padding: 0 17px;
+  }
+
+  .app-content {
+    padding: 21px 17px 28px;
+  }
+
+  .page-footer {
+    padding: 14px 17px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .app-header {
+    height: 60px;
+  }
+
+  .header-label {
+    display: none;
+  }
+
+  .page-heading {
+    display: block;
+  }
+
+  .page-heading .page-actions {
+    margin-top: 13px;
+  }
+
+  .hero-panel {
+    padding: 20px;
+  }
+
+  .hero-panel .hero-symbol {
+    right: 10px;
+    font-size: 64px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .login-card {
+    padding: 24px 20px;
+  }
+
+  .landing-hero {
+    padding: 48px 0;
+  }
+
+  .app-content {
+    padding: 18px 13px 24px;
+  }
+}
